@@ -1015,9 +1015,13 @@
 
   <script>
     (() => {
-      // FormSubmit endpoint (swap with your FormSubmit random hash after 1-click activation if desired)
-      const TARGET = atob('aGVhdGhlcmdyYXkxNTNAZ21haWwuY29t');
-      const ENDPOINT = `https://formsubmit.co/ajax/${TARGET}`;
+      // Recommended: paste a free key from https://web3forms.com/#start (no account needed, instant, zero CAPTCHA)
+      const WEB3FORMS_ACCESS_KEY = '';
+      // Fallback: FormSubmit endpoint (requires 1-click activation email on first submission)
+      const FORMSUBMIT_TARGET = atob('aGVhdGhlcmdyYXkxNTNAZ21haWwuY29t');
+      const ENDPOINT = WEB3FORMS_ACCESS_KEY
+        ? 'https://api.web3forms.com/submit'
+        : `https://formsubmit.co/ajax/${FORMSUBMIT_TARGET}`;
 
       const form = document.getElementById('survey-form');
       const submitBtn = document.getElementById('submit-btn');
@@ -1134,12 +1138,19 @@
 
       // Gather clean payload combining multi-select checkboxes cleanly
       const buildPayload = () => {
-        const payload = {
-          _subject: 'New Artist & AI Survey Response',
-          _template: 'table',
-          _captcha: 'false',
-          _honey: document.getElementById('website-hp').value
-        };
+        const payload = WEB3FORMS_ACCESS_KEY
+          ? {
+              access_key: WEB3FORMS_ACCESS_KEY,
+              subject: 'New Artist & AI Survey Response',
+              from_name: 'Artists & AI Survey',
+              botcheck: document.getElementById('website-hp').value
+            }
+          : {
+              _subject: 'New Artist & AI Survey Response',
+              _template: 'table',
+              _captcha: 'false',
+              _honey: document.getElementById('website-hp').value
+            };
 
         const radioNames = [
           'Q1_Behind_the_scenes_AI_comfort',
@@ -1191,6 +1202,9 @@
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
 
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+
         try {
           const res = await fetch(ENDPOINT, {
             method: 'POST',
@@ -1198,9 +1212,11 @@
               'Content-Type': 'application/json',
               'Accept': 'application/json'
             },
-            body: JSON.stringify(buildPayload())
+            body: JSON.stringify(buildPayload()),
+            signal: controller.signal
           });
 
+          clearTimeout(timeoutId);
           const data = await res.json().catch(() => ({}));
           if (!res.ok || data.success === 'false' || data.success === false) {
             throw new Error(data.message || 'Submission failed');
@@ -1212,8 +1228,11 @@
           thankYou.focus();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } catch (err) {
+          clearTimeout(timeoutId);
           statusBox.className = 'form-status visible error';
-          statusBox.textContent = 'Could not send right now. Please try again in a moment.';
+          statusBox.textContent = err.name === 'AbortError'
+            ? 'The submission service took too long to respond. Please try again in a moment.'
+            : 'Could not send right now. Please try again in a moment.';
           submitBtn.disabled = false;
           submitBtn.textContent = 'Submit';
         }
