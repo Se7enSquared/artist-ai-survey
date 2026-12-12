@@ -684,7 +684,7 @@
 <body>
   <div class="progress-bar-wrap" aria-label="Survey progress">
     <div class="progress-inner">
-      <span class="progress-label" id="progress-text">0 of 12 answered</span>
+      <span class="progress-label" id="progress-text">0 answered</span>
       <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progress-bar">
         <div class="progress-fill" id="progress-fill"></div>
       </div>
@@ -693,17 +693,10 @@
 
   <main class="container">
     <header class="hero">
-      <div class="badges">
-        <span class="badge">100% Anonymous</span>
-        <span class="badge">No login needed</span>
-        <span class="badge warm">~2 minutes</span>
-      </div>
-      <h1>Artists &amp; AI: What actually helps?</h1>
-      <p>I am building a small suite of studio and practice apps for artists, and I would love your honest take on where smart tech belongs (and where it does not).</p>
-      <div class="intro-note">
-        <p>As both an artist and a tech hobbyist, I am more comfortable with tech than a lot of people. At this time, I do not think AI should replace artists, though I do think it might have useful applications to enhance our work.</p>
-        <p>I respect all viewpoints on this and genuinely want to hear your honest opinion. No email or account is collected, and you can skip any question except the first one.</p>
-      </div>
+      <div class="badges" id="hero-badges"></div>
+      <h1 id="hero-heading"></h1>
+      <p id="hero-lead"></p>
+      <div class="intro-note" id="hero-intro"></div>
     </header>
 
     <form id="survey-form" method="POST" novalidate aria-labelledby="survey-heading">
@@ -715,401 +708,7 @@
         <input type="text" id="website-hp" name="_honey" tabindex="-1" autocomplete="off">
       </div>
 
-      <!-- SECTION A -->
-      <span class="section-tag">Part 1: Site utility (non-generative)</span>
-
-      <!-- Q1 -->
-      <fieldset class="question-card" data-question="q1">
-        <legend class="q-title">
-          <span class="q-num">1</span>
-          If an artist app uses AI purely behind the scenes to improve the site experience (like smarter search, organizing your references, or summarizing your own notes) and never generates artwork, how comfortable are you using it?
-          <span class="req-mark" aria-hidden="true">*</span>
-        </legend>
-        <p class="q-hint">Required. Pick one option.</p>
-        <div class="scale-grid">
-          <div class="scale-option">
-            <input type="radio" id="q1-1" name="Q1_Behind_the_scenes_AI_comfort" value="Very comfortable" required data-error="q1-error">
-            <label for="q1-1">Very comfortable</label>
-          </div>
-          <div class="scale-option">
-            <input type="radio" id="q1-2" name="Q1_Behind_the_scenes_AI_comfort" value="Somewhat comfortable">
-            <label for="q1-2">Somewhat comfortable</label>
-          </div>
-          <div class="scale-option">
-            <input type="radio" id="q1-3" name="Q1_Behind_the_scenes_AI_comfort" value="Neutral / unsure">
-            <label for="q1-3">Neutral / unsure</label>
-          </div>
-          <div class="scale-option">
-            <input type="radio" id="q1-4" name="Q1_Behind_the_scenes_AI_comfort" value="Somewhat uncomfortable">
-            <label for="q1-4">Somewhat uncomfortable</label>
-          </div>
-          <div class="scale-option">
-            <input type="radio" id="q1-5" name="Q1_Behind_the_scenes_AI_comfort" value="Completely opposed">
-            <label for="q1-5">Completely opposed</label>
-          </div>
-        </div>
-        <div id="q1-error" class="error-msg">
-          <span role="img" aria-label="Error">!</span> Please choose one option for Question 1.
-        </div>
-        <div class="note-wrap" data-note-for="q1">
-          <label for="q1-note">Optional note</label>
-          <input type="text" id="q1-note" name="Q1_Note" class="note-input" maxlength="300" enterkeyhint="done" placeholder="Any nuance or extra thoughts?">
-        </div>
-      </fieldset>
-
-      <!-- Q2 -->
-      <fieldset class="question-card" data-question="q2">
-        <legend class="q-title">
-          <span class="q-num">2</span>
-          Which of these AI uses in an artist app feel acceptable to you?
-        </legend>
-        <p class="q-hint">Select all that apply.</p>
-        <div class="options-list">
-          <div class="option-item">
-            <input type="checkbox" id="q2-1" name="Q2_Acceptable_AI_uses" value="Site utility (search, auto-tagging, organizing my own files)">
-            <label for="q2-1">Site utility (search, auto-tagging, organizing my own files)</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q2-2" name="Q2_Acceptable_AI_uses" value="Analyzing reference photos (value maps, color palettes, composition guides)">
-            <label for="q2-2">Analyzing reference photos (value maps, color palettes, composition guides)</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q2-3" name="Q2_Acceptable_AI_uses" value="Written critique or study tips on my work-in-progress">
-            <label for="q2-3">Written critique or study tips on my work-in-progress</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q2-4" name="Q2_Acceptable_AI_uses" value="Text-only idea/prompt brainstorming (no image generation)">
-            <label for="q2-4">Text-only idea or prompt brainstorming (no image generation)</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q2-5" name="Q2_Acceptable_AI_uses" value="None - I prefer zero AI anywhere in my art tools">
-            <label for="q2-5">None. I prefer zero AI anywhere in my art tools</label>
-          </div>
-        </div>
-        <div class="note-wrap" data-note-for="q2">
-          <label for="q2-note">Other uses or notes (optional)</label>
-          <input type="text" id="q2-note" name="Q2_Note" class="note-input" maxlength="300" enterkeyhint="done" placeholder="Anything else you would add?">
-        </div>
-      </fieldset>
-
-      <!-- Q3 -->
-      <fieldset class="question-card" data-question="q3">
-        <legend class="q-title">
-          <span class="q-num">3</span>
-          If an app includes non-generative AI helpers, how would you want them presented?
-        </legend>
-        <p class="q-hint">Pick one option.</p>
-        <div class="options-list">
-          <div class="option-item">
-            <input type="radio" id="q3-1" name="Q3_Opt_in_preference" value="On by default if they are genuinely helpful">
-            <label for="q3-1">On by default if they are genuinely helpful</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q3-2" name="Q3_Opt_in_preference" value="Off by default, with a clear toggle to opt in">
-            <label for="q3-2">Off by default, with a clear toggle to opt in</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q3-3" name="Q3_Opt_in_preference" value="Hidden in settings unless I go looking for them">
-            <label for="q3-3">Hidden in settings unless I go looking for them</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q3-4" name="Q3_Opt_in_preference" value="I would not use an app that includes AI features at all">
-            <label for="q3-4">I would not use an app that includes AI features at all</label>
-          </div>
-        </div>
-      </fieldset>
-
-      <!-- SECTION B -->
-      <span class="section-tag">Part 2: Art study &amp; practice tools</span>
-
-      <!-- Q4 -->
-      <fieldset class="question-card" data-question="q4">
-        <legend class="q-title">
-          <span class="q-num">4</span>
-          How do you feel about AI powering analytical tools on your own reference photos, such as isolating value shapes (notans), finding focal points, or extracting color harmonies?
-        </legend>
-        <p class="q-hint">Pick one option.</p>
-        <div class="scale-grid">
-          <div class="scale-option">
-            <input type="radio" id="q4-1" name="Q4_Analytical_study_tools" value="Love it">
-            <label for="q4-1">Love it</label>
-          </div>
-          <div class="scale-option">
-            <input type="radio" id="q4-2" name="Q4_Analytical_study_tools" value="Sounds useful">
-            <label for="q4-2">Sounds useful</label>
-          </div>
-          <div class="scale-option">
-            <input type="radio" id="q4-3" name="Q4_Analytical_study_tools" value="Neutral / unsure">
-            <label for="q4-3">Neutral / unsure</label>
-          </div>
-          <div class="scale-option">
-            <input type="radio" id="q4-4" name="Q4_Analytical_study_tools" value="Rather avoid it">
-            <label for="q4-4">Rather avoid it</label>
-          </div>
-          <div class="scale-option">
-            <input type="radio" id="q4-5" name="Q4_Analytical_study_tools" value="Hard no">
-            <label for="q4-5">Hard no</label>
-          </div>
-        </div>
-        <div class="note-wrap" data-note-for="q4">
-          <label for="q4-note">Optional note</label>
-          <input type="text" id="q4-note" name="Q4_Note" class="note-input" maxlength="300" enterkeyhint="done" placeholder="Any specific study tools you like or dislike?">
-        </div>
-      </fieldset>
-
-      <!-- Q5 -->
-      <fieldset class="question-card" data-question="q5">
-        <legend class="q-title">
-          <span class="q-num">5</span>
-          For a tool that helps you see values, proportions, or color relationships in a reference, does it matter whether it uses traditional math/filters vs. an AI model?
-        </legend>
-        <p class="q-hint">Pick one option.</p>
-        <div class="options-list">
-          <div class="option-item">
-            <input type="radio" id="q5-1" name="Q5_AI_vs_traditional_algorithms" value="Yes - I strongly prefer non-AI algorithms even if less accurate">
-            <label for="q5-1">Yes, I strongly prefer non-AI algorithms even if they are less accurate</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q5-2" name="Q5_AI_vs_traditional_algorithms" value="Somewhat - I prefer non-AI unless AI makes the tool noticeably better">
-            <label for="q5-2">Somewhat, I prefer non-AI unless AI makes the tool noticeably better</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q5-3" name="Q5_AI_vs_traditional_algorithms" value="No - as long as it is not generating art, I just care that it works well">
-            <label for="q5-3">No, as long as it is not generating art, I just care that it works well</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q5-4" name="Q5_AI_vs_traditional_algorithms" value="Depends on how my uploaded images are handled">
-            <label for="q5-4">Depends on how my uploaded images are handled</label>
-          </div>
-        </div>
-        <div class="note-wrap" data-note-for="q5">
-          <label for="q5-note">Optional note</label>
-          <input type="text" id="q5-note" name="Q5_Note" class="note-input" maxlength="300" enterkeyhint="done" placeholder="Care to explain why?">
-        </div>
-      </fieldset>
-
-      <!-- Q6 -->
-      <fieldset class="question-card" data-question="q6" data-max-select="3">
-        <legend class="q-title">
-          <span class="q-num">6</span>
-          Which non-generative smart tools would actually save you time or help you improve?
-        </legend>
-        <p class="q-hint">Pick up to 3 options.</p>
-        <div class="options-list">
-          <div class="option-item">
-            <input type="checkbox" id="q6-1" name="Q6_Most_helpful_features" value="Value / lighting breakdown of reference photos">
-            <label for="q6-1">Value and lighting breakdown of reference photos</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q6-2" name="Q6_Most_helpful_features" value="Color-mixing or palette suggestions">
-            <label for="q6-2">Color-mixing or palette suggestions</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q6-3" name="Q6_Most_helpful_features" value="Auto-organizing & searching my reference library / sketchbook photos">
-            <label for="q6-3">Auto-organizing and searching my reference library or sketchbook photos</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q6-4" name="Q6_Most_helpful_features" value="Personalized practice exercises or study plans">
-            <label for="q6-4">Personalized practice exercises or study plans</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q6-5" name="Q6_Most_helpful_features" value="Optional, private critique on composition or values">
-            <label for="q6-5">Optional, private critique on composition or values</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q6-6" name="Q6_Most_helpful_features" value="None of these interest me">
-            <label for="q6-6">None of these interest me</label>
-          </div>
-        </div>
-        <span class="limit-note" id="q6-limit-note" aria-live="polite">0 of 3 selected</span>
-        <div class="note-wrap" data-note-for="q6">
-          <label for="q6-note">Other tool ideas or notes (optional)</label>
-          <input type="text" id="q6-note" name="Q6_Note" class="note-input" maxlength="300" enterkeyhint="done" placeholder="Any other helpful tool you wish existed?">
-        </div>
-      </fieldset>
-
-      <!-- Q7 -->
-      <fieldset class="question-card" data-question="q7">
-        <legend class="q-title">
-          <span class="q-num">7</span>
-          Would you ever use an optional, private AI tool to spot technical issues in your work-in-progress (like flat values, tangents, or proportions)?
-        </legend>
-        <p class="q-hint">Pick one option.</p>
-        <div class="options-list">
-          <div class="option-item">
-            <input type="radio" id="q7-1" name="Q7_Private_WIP_feedback" value="Yes, I would like a low-pressure second pair of eyes">
-            <label for="q7-1">Yes, I would like a low-pressure second pair of eyes</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q7-2" name="Q7_Private_WIP_feedback" value="Maybe, only if it is strictly private and never used for training">
-            <label for="q7-2">Maybe, only if it is strictly private and never used for training</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q7-3" name="Q7_Private_WIP_feedback" value="Probably not - I only want feedback from humans">
-            <label for="q7-3">Probably not. I only want feedback from humans</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q7-4" name="Q7_Private_WIP_feedback" value="Definitely not">
-            <label for="q7-4">Definitely not</label>
-          </div>
-        </div>
-        <div class="note-wrap" data-note-for="q7">
-          <label for="q7-note">Optional note</label>
-          <input type="text" id="q7-note" name="Q7_Note" class="note-input" maxlength="300" enterkeyhint="done" placeholder="Any thoughts on private feedback tools?">
-        </div>
-      </fieldset>
-
-      <!-- SECTION C -->
-      <span class="section-tag">Part 3: Trust, privacy &amp; branding</span>
-
-      <!-- Q8 -->
-      <fieldset class="question-card" data-question="q8">
-        <legend class="q-title">
-          <span class="q-num">8</span>
-          What would make you feel safe using an artist app that includes AI utilities?
-        </legend>
-        <p class="q-hint">Select all that apply.</p>
-        <div class="options-list">
-          <div class="option-item">
-            <input type="checkbox" id="q8-1" name="Q8_What_builds_trust" value="A clear guarantee my artwork & uploads are never used to train AI">
-            <label for="q8-1">A clear guarantee my artwork and uploads are never used to train AI</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q8-2" name="Q8_What_builds_trust" value="Local/on-device or ephemeral processing (nothing stored)">
-            <label for="q8-2">Local/on-device or ephemeral processing (nothing stored)</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q8-3" name="Q8_What_builds_trust" value="Clear labeling showing which features use AI and which do not">
-            <label for="q8-3">Clear labeling showing which features use AI and which do not</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q8-4" name="Q8_What_builds_trust" value="Zero generative image features anywhere in the app">
-            <label for="q8-4">Zero generative image features anywhere in the app</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q8-5" name="Q8_What_builds_trust" value="Knowing the app was built by a fellow artist">
-            <label for="q8-5">Knowing the app was built by a fellow artist</label>
-          </div>
-        </div>
-        <div class="note-wrap" data-note-for="q8">
-          <label for="q8-note">Anything else that builds trust? (optional)</label>
-          <input type="text" id="q8-note" name="Q8_Note" class="note-input" maxlength="300" enterkeyhint="done" placeholder="Add any other trust factors...">
-        </div>
-      </fieldset>
-
-      <!-- Q9 -->
-      <fieldset class="question-card" data-question="q9">
-        <legend class="q-title">
-          <span class="q-num">9</span>
-          Which of these would make you immediately skip an artist app?
-        </legend>
-        <p class="q-hint">Select all that apply.</p>
-        <div class="options-list">
-          <div class="option-item">
-            <input type="checkbox" id="q9-1" name="Q9_Dealbreakers" value="Any AI image generation built into the app">
-            <label for="q9-1">Any AI image generation built into the app</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q9-2" name="Q9_Dealbreakers" value="AI features enabled without my permission">
-            <label for="q9-2">AI features enabled without my permission</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q9-3" name="Q9_Dealbreakers" value="Unclear privacy policy around uploaded art">
-            <label for="q9-3">Unclear privacy policy around uploaded art</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q9-4" name="Q9_Dealbreakers" value="Heavy AI-powered marketing/branding">
-            <label for="q9-4">Heavy "AI-powered" marketing or branding</label>
-          </div>
-          <div class="option-item">
-            <input type="checkbox" id="q9-5" name="Q9_Dealbreakers" value="Any AI integration at all, regardless of purpose">
-            <label for="q9-5">Any AI integration at all, regardless of purpose</label>
-          </div>
-        </div>
-        <div class="note-wrap" data-note-for="q9">
-          <label for="q9-note">Other dealbreakers or notes (optional)</label>
-          <input type="text" id="q9-note" name="Q9_Note" class="note-input" maxlength="300" enterkeyhint="done" placeholder="Anything else that is a hard no?">
-        </div>
-      </fieldset>
-
-      <!-- Q10 -->
-      <fieldset class="question-card" data-question="q10">
-        <legend class="q-title">
-          <span class="q-num">10</span>
-          When you see "AI-powered" on a helpful utility feature (like reference search or value analysis), how does it affect your willingness to try the app?
-        </legend>
-        <p class="q-hint">Pick one option.</p>
-        <div class="options-list">
-          <div class="option-item">
-            <input type="radio" id="q10-1" name="Q10_Reaction_to_AI_label" value="Makes me more interested">
-            <label for="q10-1">Makes me more interested</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q10-2" name="Q10_Reaction_to_AI_label" value="Neutral - depends on what it actually does">
-            <label for="q10-2">Neutral, depends on what it actually does</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q10-3" name="Q10_Reaction_to_AI_label" value="Makes me cautious until I verify it is not generating art">
-            <label for="q10-3">Makes me cautious until I verify it is not generating art</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q10-4" name="Q10_Reaction_to_AI_label" value="Makes me immediately close the tab">
-            <label for="q10-4">Makes me immediately close the tab</label>
-          </div>
-        </div>
-      </fieldset>
-
-      <!-- SECTION D -->
-      <span class="section-tag">Part 4: About your art &amp; final thoughts</span>
-
-      <!-- Q11 -->
-      <fieldset class="question-card" data-question="q11">
-        <legend class="q-title">
-          <span class="q-num">11</span>
-          What best describes your primary art practice?
-        </legend>
-        <p class="q-hint">Pick one option.</p>
-        <div class="options-list">
-          <div class="option-item">
-            <input type="radio" id="q11-1" name="Q11_Primary_art_practice" value="Traditional (paint, pencil, ink, pastel, etc.)">
-            <label for="q11-1">Traditional (paint, pencil, ink, pastel, etc.)</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q11-2" name="Q11_Primary_art_practice" value="Digital illustration / painting">
-            <label for="q11-2">Digital illustration or painting</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q11-3" name="Q11_Primary_art_practice" value="Mixed media / sketching">
-            <label for="q11-3">Mixed media or sketching</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q11-4" name="Q11_Primary_art_practice" value="Photography / collage / other">
-            <label for="q11-4">Photography, collage, or other</label>
-          </div>
-          <div class="option-item">
-            <input type="radio" id="q11-5" name="Q11_Primary_art_practice" value="Hobbyist / currently learning">
-            <label for="q11-5">Hobbyist or currently learning</label>
-          </div>
-        </div>
-        <div class="note-wrap" data-note-for="q11">
-          <label for="q11-note">Other medium or note (optional)</label>
-          <input type="text" id="q11-note" name="Q11_Note" class="note-input" maxlength="300" enterkeyhint="done" placeholder="E.g. watercolor, ceramics, fiber arts...">
-        </div>
-      </fieldset>
-
-      <!-- Q12 -->
-      <fieldset class="question-card" data-question="q12">
-        <legend class="q-title">
-          <span class="q-num">12</span>
-          In a sentence or two: what is your biggest "yes please" or "hard no" when it comes to AI or smart tech in artist tools?
-        </legend>
-        <p class="q-hint" id="q12-hint">Optional. Up to 1,000 characters.</p>
-        <div class="text-field">
-          <label for="q12-text" class="visually-hidden">Your thoughts on AI or smart tech in artist tools</label>
-          <textarea id="q12-text" name="Q12_Open_ended_thoughts" maxlength="1000" enterkeyhint="done" aria-describedby="q12-hint" placeholder="Share anything on your mind..."></textarea>
-          <span class="char-count" id="q12-count" aria-live="polite">0 / 1,000</span>
-        </div>
-      </fieldset>
+      <div id="questions-root"></div>
 
       <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
 
@@ -1121,52 +720,69 @@
 
     <section id="thank-you" class="thank-you" tabindex="-1" aria-live="polite">
       <div class="thank-you-icon" aria-hidden="true">&#10003;</div>
-      <h2>Response received!</h2>
-      <div class="quote">Thank you for filling out my survey so I can make apps artists love! -Heather</div>
-      <p>Your answers were sent anonymously. You can safely close this tab now.</p>
+      <h2 id="ty-heading"></h2>
+      <div class="quote" id="ty-message"></div>
+      <p id="ty-subtext"></p>
     </section>
 
-    <footer>
-      No accounts, no cookies, no tracking. Built by Heather for artist friends.
-    </footer>
+    <footer id="page-footer"></footer>
   </main>
 
+  <script src="survey-config.js"></script>
   <script>
     (() => {
-      // Recommended: paste a free key from https://web3forms.com/#start (no account needed, instant, zero CAPTCHA)
-      const WEB3FORMS_ACCESS_KEY = '';
-      // Fallback: FormSubmit endpoint (requires 1-click activation email on first submission)
+      const cfg = window.SURVEY_CONFIG;
+      if (!cfg || !Array.isArray(cfg.questions)) {
+        document.getElementById('hero-heading').textContent = 'Survey configuration not found.';
+        return;
+      }
+
+      const totalQuestions = cfg.questions.length;
+      const WEB3FORMS_ACCESS_KEY = (cfg.web3formsAccessKey || '').trim();
       const FORMSUBMIT_TARGET = atob('aGVhdGhlcmdyYXkxNTNAZ21haWwuY29t');
       const ENDPOINT = WEB3FORMS_ACCESS_KEY
         ? 'https://api.web3forms.com/submit'
         : `https://formsubmit.co/ajax/${FORMSUBMIT_TARGET}`;
 
+      // Populate header, thank-you, and footer from survey-config.js
+      document.title = cfg.pageTitle || 'Survey';
+      const badgesEl = document.getElementById('hero-badges');
+      (cfg.badges || []).forEach((b) => {
+        const span = document.createElement('span');
+        span.className = b.style === 'warm' ? 'badge warm' : 'badge';
+        span.textContent = b.text;
+        badgesEl.appendChild(span);
+      });
+
+      document.getElementById('hero-heading').textContent = cfg.heading || '';
+      document.getElementById('hero-lead').textContent = cfg.lead || '';
+      const introEl = document.getElementById('hero-intro');
+      (cfg.introParagraphs || []).forEach((text) => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        introEl.appendChild(p);
+      });
+
+      document.getElementById('ty-heading').textContent = cfg.thankYouHeading || 'Response received!';
+      document.getElementById('ty-message').textContent = cfg.thankYouMessage || '';
+      document.getElementById('ty-subtext').textContent = cfg.thankYouSubtext || '';
+      document.getElementById('page-footer').textContent = cfg.footer || '';
+
       const form = document.getElementById('survey-form');
+      const questionsRoot = document.getElementById('questions-root');
       const submitBtn = document.getElementById('submit-btn');
       const statusBox = document.getElementById('form-status');
       const thankYou = document.getElementById('thank-you');
       const progressText = document.getElementById('progress-text');
       const progressBar = document.getElementById('progress-bar');
       const progressFill = document.getElementById('progress-fill');
-      const q1Card = document.querySelector('[data-question="q1"]');
-      const q1Error = document.getElementById('q1-error');
-      const q1Radios = Array.from(document.querySelectorAll('input[name="Q1_Behind_the_scenes_AI_comfort"]'));
-      const q6Card = document.querySelector('[data-question="q6"]');
-      const q6Checks = Array.from(q6Card.querySelectorAll('input[type="checkbox"]'));
-      const q6LimitNote = document.getElementById('q6-limit-note');
-      const q12Text = document.getElementById('q12-text');
-      const q12Count = document.getElementById('q12-count');
+      progressBar.setAttribute('aria-valuemax', String(totalQuestions));
 
-      // Polite live announcer for validation feedback (modern-web-guidance pattern)
+      // Polite live announcer for validation feedback
       const announcer = document.createElement('div');
       announcer.setAttribute('aria-live', 'polite');
       announcer.classList.add('visually-hidden');
       document.body.append(announcer);
-
-      // Start every input at aria-invalid="false" so browsers do not report empty required fields on load
-      form.querySelectorAll('input, textarea').forEach((el) => {
-        el.setAttribute('aria-invalid', 'false');
-      });
 
       const linkError = (el, shown) => {
         const errorId = el.dataset.error;
@@ -1177,146 +793,306 @@
         else el.removeAttribute('aria-describedby');
       };
 
-      const setQ1Error = (show) => {
-        q1Card.classList.toggle('has-error', show);
-        q1Error.classList.toggle('visible', show);
-        q1Radios.forEach((r) => {
-          r.setAttribute('aria-invalid', show ? 'true' : 'false');
-          linkError(r, show);
-        });
-      };
+      const questionRefs = [];
 
-      // Make whole option card clickable without breaking native label/input behavior
-      form.querySelectorAll('.option-item, .scale-option').forEach((card) => {
-        card.addEventListener('click', (e) => {
-          if (e.target.tagName === 'INPUT' || e.target.tagName === 'LABEL') return;
-          const input = card.querySelector('input');
-          if (input) input.click();
-        });
-      });
+      // Render all questions dynamically from survey-config.js
+      cfg.questions.forEach((q, idx) => {
+        const num = idx + 1;
 
-      // Enforce "pick up to 3" on Q6
-      const updateQ6Limit = (changedBox) => {
-        const checked = q6Checks.filter((c) => c.checked);
-        if (checked.length > 3 && changedBox) {
-          changedBox.checked = false;
-          announcer.textContent = 'You can select up to 3 options for Question 6.';
+        if (q.section) {
+          const sec = document.createElement('span');
+          sec.className = 'section-tag';
+          sec.textContent = q.section;
+          questionsRoot.appendChild(sec);
         }
-        const finalCount = q6Checks.filter((c) => c.checked).length;
-        q6LimitNote.textContent = `${finalCount} of 3 selected`;
-        q6LimitNote.classList.toggle('at-limit', finalCount === 3);
-      };
 
-      q6Checks.forEach((box) => {
-        box.addEventListener('change', () => updateQ6Limit(box));
+        const fieldset = document.createElement('fieldset');
+        fieldset.className = 'question-card';
+        fieldset.dataset.question = q.id;
+
+        const legend = document.createElement('legend');
+        legend.className = 'q-title';
+
+        const numBadge = document.createElement('span');
+        numBadge.className = 'q-num';
+        numBadge.textContent = String(num);
+        legend.appendChild(numBadge);
+        legend.appendChild(document.createTextNode(q.text));
+
+        if (q.required) {
+          const req = document.createElement('span');
+          req.className = 'req-mark';
+          req.setAttribute('aria-hidden', 'true');
+          req.textContent = '*';
+          legend.appendChild(req);
+        }
+        fieldset.appendChild(legend);
+
+        const hintId = `q${num}-hint`;
+        const hintText = q.hint || (
+          q.type === 'checkbox'
+            ? (q.maxSelect ? `Pick up to ${q.maxSelect} options.` : 'Select all that apply.')
+            : q.type === 'textarea'
+              ? 'Optional.'
+              : (q.required ? 'Required. Pick one option.' : 'Pick one option.')
+        );
+        const hint = document.createElement('p');
+        hint.className = 'q-hint';
+        hint.id = hintId;
+        hint.textContent = hintText;
+        fieldset.appendChild(hint);
+
+        const errorId = `q${num}-error`;
+        const ref = { config: q, num, fieldset, errorEl: null, inputs: [], limitNote: null, noteWrap: null, noteInput: null, countEl: null };
+
+        if (q.type === 'scale' || q.type === 'radio' || q.type === 'checkbox') {
+          const isScale = q.type === 'scale';
+          const inputType = q.type === 'checkbox' ? 'checkbox' : 'radio';
+          const wrap = document.createElement('div');
+          wrap.className = isScale ? 'scale-grid' : 'options-list';
+
+          (q.options || []).forEach((optText, optIdx) => {
+            const optId = `q${num}-opt-${optIdx + 1}`;
+            const item = document.createElement('div');
+            item.className = isScale ? 'scale-option' : 'option-item';
+
+            const input = document.createElement('input');
+            input.type = inputType;
+            input.id = optId;
+            input.name = q.id;
+            input.value = optText;
+            input.setAttribute('aria-invalid', 'false');
+            if (q.required && optIdx === 0 && inputType === 'radio') {
+              input.required = true;
+            }
+            if (q.required) {
+              input.dataset.error = errorId;
+            }
+
+            const label = document.createElement('label');
+            label.setAttribute('for', optId);
+            label.textContent = optText;
+
+            item.appendChild(input);
+            item.appendChild(label);
+
+            item.addEventListener('click', (e) => {
+              if (e.target.tagName === 'INPUT' || e.target.tagName === 'LABEL') return;
+              input.click();
+            });
+
+            wrap.appendChild(item);
+            ref.inputs.push(input);
+          });
+
+          fieldset.appendChild(wrap);
+
+          if (q.type === 'checkbox' && q.maxSelect) {
+            const limitNote = document.createElement('span');
+            limitNote.className = 'limit-note';
+            limitNote.setAttribute('aria-live', 'polite');
+            limitNote.textContent = `0 of ${q.maxSelect} selected`;
+            fieldset.appendChild(limitNote);
+            ref.limitNote = limitNote;
+
+            ref.inputs.forEach((box) => {
+              box.addEventListener('change', () => {
+                const checked = ref.inputs.filter((c) => c.checked);
+                if (checked.length > q.maxSelect) {
+                  box.checked = false;
+                  announcer.textContent = `You can select up to ${q.maxSelect} options for Question ${num}.`;
+                }
+                const count = ref.inputs.filter((c) => c.checked).length;
+                limitNote.textContent = `${count} of ${q.maxSelect} selected`;
+                limitNote.classList.toggle('at-limit', count === q.maxSelect);
+              });
+            });
+          }
+        } else if (q.type === 'textarea') {
+          const maxLen = q.maxLength || 1000;
+          const fieldWrap = document.createElement('div');
+          fieldWrap.className = 'text-field';
+
+          const taId = `q${num}-text`;
+          const srLabel = document.createElement('label');
+          srLabel.setAttribute('for', taId);
+          srLabel.className = 'visually-hidden';
+          srLabel.textContent = q.text;
+
+          const ta = document.createElement('textarea');
+          ta.id = taId;
+          ta.name = q.id;
+          ta.maxLength = maxLen;
+          ta.setAttribute('enterkeyhint', 'done');
+          ta.setAttribute('aria-describedby', hintId);
+          ta.setAttribute('aria-invalid', 'false');
+          ta.placeholder = q.placeholder || 'Share anything on your mind...';
+          if (q.required) {
+            ta.required = true;
+            ta.dataset.error = errorId;
+          }
+
+          const countEl = document.createElement('span');
+          countEl.className = 'char-count';
+          countEl.setAttribute('aria-live', 'polite');
+          countEl.textContent = `0 / ${maxLen.toLocaleString()}`;
+
+          ta.addEventListener('input', () => {
+            countEl.textContent = `${ta.value.length.toLocaleString()} / ${maxLen.toLocaleString()}`;
+            if (q.required && ta.value.trim().length > 0) setFieldError(ref, false);
+            updateProgress();
+          });
+
+          fieldWrap.appendChild(srLabel);
+          fieldWrap.appendChild(ta);
+          fieldWrap.appendChild(countEl);
+          fieldset.appendChild(fieldWrap);
+          ref.inputs.push(ta);
+          ref.countEl = countEl;
+        }
+
+        if (q.required) {
+          const errDiv = document.createElement('div');
+          errDiv.id = errorId;
+          errDiv.className = 'error-msg';
+          const icon = document.createElement('span');
+          icon.setAttribute('role', 'img');
+          icon.setAttribute('aria-label', 'Error');
+          icon.textContent = '!';
+          errDiv.appendChild(icon);
+          errDiv.appendChild(document.createTextNode(` Please answer Question ${num}.`));
+          fieldset.appendChild(errDiv);
+          ref.errorEl = errDiv;
+        }
+
+        if (q.note && q.type !== 'textarea') {
+          const noteWrap = document.createElement('div');
+          noteWrap.className = 'note-wrap';
+          noteWrap.dataset.noteFor = q.id;
+
+          const noteId = `q${num}-note`;
+          const noteLabel = document.createElement('label');
+          noteLabel.setAttribute('for', noteId);
+          noteLabel.textContent = q.note.label || 'Optional note';
+
+          const noteInput = document.createElement('input');
+          noteInput.type = 'text';
+          noteInput.id = noteId;
+          noteInput.name = `Q${num}_Note`;
+          noteInput.className = 'note-input';
+          noteInput.maxLength = 300;
+          noteInput.setAttribute('enterkeyhint', 'done');
+          noteInput.setAttribute('aria-invalid', 'false');
+          noteInput.placeholder = q.note.placeholder || 'Add any extra thoughts...';
+
+          noteWrap.appendChild(noteLabel);
+          noteWrap.appendChild(noteInput);
+          fieldset.appendChild(noteWrap);
+          ref.noteWrap = noteWrap;
+          ref.noteInput = noteInput;
+        }
+
+        questionsRoot.appendChild(fieldset);
+        questionRefs.push(ref);
       });
 
-      // Character count for Q12
-      q12Text.addEventListener('input', () => {
-        q12Count.textContent = `${q12Text.value.length} / 1,000`;
-        updateProgress();
-      });
-
-      // Reveal optional note input once an answer is selected on that question
-      const syncNoteVisibility = (card) => {
-        const noteWrap = card.querySelector('.note-wrap');
-        if (!noteWrap) return;
-        const inputs = Array.from(card.querySelectorAll('input[type="radio"], input[type="checkbox"]'));
-        const hasSelection = inputs.some((i) => i.checked);
-        const noteInput = noteWrap.querySelector('.note-input');
-        const hasText = noteInput && noteInput.value.trim().length > 0;
-        noteWrap.classList.toggle('visible', hasSelection || hasText);
+      const setFieldError = (ref, show) => {
+        if (!ref.errorEl) return;
+        ref.fieldset.classList.toggle('has-error', show);
+        ref.errorEl.classList.toggle('visible', show);
+        ref.inputs.forEach((el) => {
+          el.setAttribute('aria-invalid', show ? 'true' : 'false');
+          linkError(el, show);
+        });
       };
 
-      // Progress tracker across all 12 questions
-      const questionCards = Array.from(form.querySelectorAll('fieldset[data-question]'));
+      const isQuestionAnswered = (ref) => {
+        if (ref.config.type === 'textarea') {
+          return ref.inputs[0].value.trim().length > 0;
+        }
+        return ref.inputs.some((i) => i.checked);
+      };
+
+      const syncNoteVisibility = (ref) => {
+        if (!ref.noteWrap) return;
+        const hasSelection = ref.inputs.some((i) => i.checked);
+        const hasText = ref.noteInput && ref.noteInput.value.trim().length > 0;
+        ref.noteWrap.classList.toggle('visible', hasSelection || hasText);
+      };
+
       const updateProgress = () => {
         let answered = 0;
-        for (const card of questionCards) {
-          syncNoteVisibility(card);
-          const radiosOrChecks = card.querySelectorAll('input[type="radio"], input[type="checkbox"]');
-          if (radiosOrChecks.length > 0) {
-            if (Array.from(radiosOrChecks).some((i) => i.checked)) answered++;
-          } else {
-            const ta = card.querySelector('textarea');
-            if (ta && ta.value.trim().length > 0) answered++;
-          }
+        for (const ref of questionRefs) {
+          syncNoteVisibility(ref);
+          if (isQuestionAnswered(ref)) answered++;
         }
-        const pct = Math.round((answered / 12) * 100);
-        progressText.textContent = `${answered} of 12 answered`;
+        const pct = totalQuestions ? Math.round((answered / totalQuestions) * 100) : 0;
+        progressText.textContent = `${answered} of ${totalQuestions} answered`;
         progressBar.setAttribute('aria-valuenow', String(answered));
         progressFill.style.width = `${pct}%`;
       };
 
       form.addEventListener('change', (e) => {
-        if (e.target.name === 'Q1_Behind_the_scenes_AI_comfort') {
-          setQ1Error(false);
+        const ref = questionRefs.find((r) => r.config.id === e.target.name);
+        if (ref && ref.config.required && isQuestionAnswered(ref)) {
+          setFieldError(ref, false);
         }
         updateProgress();
       });
 
       form.addEventListener('reset', () => {
         setTimeout(() => {
-          setQ1Error(false);
-          updateQ6Limit(null);
-          q12Count.textContent = '0 / 1,000';
+          for (const ref of questionRefs) {
+            setFieldError(ref, false);
+            if (ref.limitNote && ref.config.maxSelect) {
+              ref.limitNote.textContent = `0 of ${ref.config.maxSelect} selected`;
+              ref.limitNote.classList.remove('at-limit');
+            }
+            if (ref.countEl) {
+              const maxLen = ref.config.maxLength || 1000;
+              ref.countEl.textContent = `0 / ${maxLen.toLocaleString()}`;
+            }
+          }
           statusBox.className = 'form-status';
           statusBox.textContent = '';
           updateProgress();
         }, 0);
       });
 
-      // Gather clean payload combining multi-select checkboxes cleanly
       const buildPayload = () => {
+        const subject = cfg.emailSubject || 'New Survey Response';
         const payload = WEB3FORMS_ACCESS_KEY
           ? {
               access_key: WEB3FORMS_ACCESS_KEY,
-              subject: 'New Artist & AI Survey Response',
-              from_name: 'Artists & AI Survey',
+              subject,
+              from_name: cfg.pageTitle || 'Survey',
               botcheck: document.getElementById('website-hp').value
             }
           : {
-              _subject: 'New Artist & AI Survey Response',
+              _subject: subject,
               _template: 'table',
               _captcha: 'false',
               _honey: document.getElementById('website-hp').value
             };
 
-        const radioNames = [
-          'Q1_Behind_the_scenes_AI_comfort',
-          'Q3_Opt_in_preference',
-          'Q4_Analytical_study_tools',
-          'Q5_AI_vs_traditional_algorithms',
-          'Q7_Private_WIP_feedback',
-          'Q10_Reaction_to_AI_label',
-          'Q11_Primary_art_practice'
-        ];
+        for (const ref of questionRefs) {
+          const { id, type } = ref.config;
+          if (type === 'textarea') {
+            const val = ref.inputs[0].value.trim();
+            payload[id] = val || '(skipped)';
+          } else if (type === 'checkbox') {
+            const picked = ref.inputs.filter((el) => el.checked).map((el) => el.value);
+            payload[id] = picked.length ? picked.join(' | ') : '(skipped)';
+          } else {
+            const picked = ref.inputs.find((el) => el.checked);
+            payload[id] = picked ? picked.value : '(skipped)';
+          }
 
-        for (const name of radioNames) {
-          const picked = form.querySelector(`input[name="${name}"]:checked`);
-          payload[name] = picked ? picked.value : '(skipped)';
+          if (ref.noteInput) {
+            const noteVal = ref.noteInput.value.trim();
+            if (noteVal) payload[ref.noteInput.name] = noteVal;
+          }
         }
-
-        const checkboxNames = [
-          'Q2_Acceptable_AI_uses',
-          'Q6_Most_helpful_features',
-          'Q8_What_builds_trust',
-          'Q9_Dealbreakers'
-        ];
-
-        for (const name of checkboxNames) {
-          const picked = Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
-          payload[name] = picked.length ? picked.join(' | ') : '(skipped)';
-        }
-
-        // Include any filled-in per-question optional notes
-        form.querySelectorAll('.note-input').forEach((noteEl) => {
-          const val = noteEl.value.trim();
-          if (val) payload[noteEl.name] = val;
-        });
-
-        const openText = q12Text.value.trim();
-        payload.Q12_Open_ended_thoughts = openText || '(skipped)';
         return payload;
       };
 
@@ -1325,13 +1101,19 @@
         statusBox.className = 'form-status';
         statusBox.textContent = '';
 
-        // Validate required Q1
-        const q1Checked = q1Radios.some((r) => r.checked);
-        if (!q1Checked) {
-          setQ1Error(true);
-          q1Radios[0].focus();
-          q1Card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          announcer.textContent = 'Please choose one option for Question 1 before submitting.';
+        // Validate all required questions
+        let firstInvalid = null;
+        for (const ref of questionRefs) {
+          if (ref.config.required && !isQuestionAnswered(ref)) {
+            setFieldError(ref, true);
+            if (!firstInvalid) firstInvalid = ref;
+          }
+        }
+
+        if (firstInvalid) {
+          firstInvalid.inputs[0].focus();
+          firstInvalid.fieldset.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          announcer.textContent = `Please answer Question ${firstInvalid.num} before submitting.`;
           return;
         }
 
