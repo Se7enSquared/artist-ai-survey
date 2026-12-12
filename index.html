@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artists &amp; AI Survey | From Heather</title>
+  <meta name="description" content="A quick, anonymous survey for artists about non-generative AI utilities and art study tools.">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-soft: #f5efe6;
+      --ink: #24211d;
+      --ink-muted: #5c554c;
+      --border: #ddd4c7;
+      --border-strong: #767067;
+      --accent: #b4533c;
+      --accent-soft: #fdf1ed;
+      --accent-hover: #96412d;
+      --sage: #2e6f56;
+      --sage-soft: #edf7f2;
+      --error: #b91c1c;
+      --error-soft: #fef2f2;
+      --focus: #1d4ed8;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow: 0 10px 30px rgba(36, 33, 29, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(180, 83, 60, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(46, 111, 86, 0.08), transparent 38%),
+        var(--bg);
+      min-height: 100vh;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Sticky progress bar */
+    .progress-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 242, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(221, 212, 199, 0.7);
+      padding: 0.65rem 1rem;
+    }
+
+    .progress-inner {
+      max-width: 720px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .progress-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #d97757);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    .container {
+      max-width: 720px;
+      margin-inline: auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* Hero card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin-block-end: 1.5rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block-end: 1rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge.warm {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.65rem, 4vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .intro-note {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      margin-block-start: 1.15rem;
+      border-inline-start: 4px solid var(--accent);
+      color: var(--ink);
+    }
+
+    .intro-note p {
+      margin: 0;
+    }
+
+    .intro-note p + p {
+      margin-block-start: 0.65rem;
+    }
+
+    /* Section headers */
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 2rem 0 0.75rem 0.25rem;
+    }
+
+    /* Question cards */
+    fieldset.question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.5rem 1.35rem;
+      margin: 0 0 1rem;
+      box-shadow: 0 4px 16px rgba(36, 33, 29, 0.035);
+      transition: border-color 0.2s ease;
+    }
+
+    fieldset.question-card:focus-within {
+      border-color: rgba(180, 83, 60, 0.55);
+    }
+
+    fieldset.question-card.has-error {
+      border-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    legend.q-title {
+      float: left;
+      width: 100%;
+      padding: 0;
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+      font-weight: 650;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.6rem;
+      height: 1.6rem;
+      padding-inline: 0.35rem;
+      margin-inline-end: 0.45rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      color: var(--accent);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      vertical-align: 1px;
+    }
+
+    .req-mark {
+      color: var(--accent);
+      font-weight: 700;
+      margin-inline-start: 0.2rem;
+    }
+
+    .q-hint {
+      clear: both;
+      margin: 0 0 1rem;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .options-list {
+      clear: both;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    /* Option pill rows */
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      min-height: 48px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .option-item:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .option-item:has(input:checked) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .option-item:has(input:focus-visible) {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .option-item input[type="radio"],
+    .option-item input[type="checkbox"] {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      margin: 0.15rem 0 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .option-item label {
+      flex: 1;
+      cursor: pointer;
+      font-size: max(1rem, 1em);
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    /* 5-point scale cards */
+    .scale-grid {
+      clear: both;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+    }
+
+    .scale-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.45rem;
+      padding: 0.8rem 0.4rem;
+      min-height: 76px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .scale-option:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .scale-option:has(input:checked) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .scale-option:has(input:focus-visible) {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .scale-option input[type="radio"] {
+      width: 1.2rem;
+      height: 1.2rem;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .scale-option label {
+      font-size: 0.85rem;
+      line-height: 1.25;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* Textarea */
+    .text-field {
+      clear: both;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 112px;
+      padding: 0.85rem 1rem;
+      font: inherit;
+      font-size: max(1rem, 1em);
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      resize: vertical;
+    }
+
+    textarea:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-color: var(--accent);
+    }
+
+    :is(textarea:user-invalid, textarea.user-invalid-fallback) {
+      border-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    .char-count {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      text-align: end;
+    }
+
+    .limit-note {
+      clear: both;
+      display: inline-block;
+      margin-block-start: 0.6rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+    }
+
+    .limit-note.at-limit {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .error-msg {
+      clear: both;
+      display: none;
+      margin-block-start: 0.7rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--error);
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    /* Honeypot hidden from users and assistive tech */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    /* Action row */
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-start: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 650;
+      min-height: 48px;
+      padding: 0.7rem 1.6rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink-muted);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .form-status {
+      margin-block-start: 1rem;
+      padding: 0.9rem 1.15rem;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .form-status.visible {
+      display: block;
+    }
+
+    .form-status.error {
+      background: var(--error-soft);
+      border: 1px solid var(--error);
+      color: var(--error);
+    }
+
+    /* Thank you state */
+    .thank-you {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .thank-you.visible {
+      display: block;
+    }
+
+    .thank-you-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+    }
+
+    .thank-you h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.5rem;
+    }
+
+    .thank-you p {
+      margin: 0 auto;
+      max-width: 50ch;
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+    }
+
+    .thank-you .quote {
+      margin-block: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-block-start: 2rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 1.4rem 1.2rem;
+      }
+
+      fieldset.question-card {
+        padding: 1.25rem 1.1rem;
+      }
+
+      .scale-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .scale-option {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: start;
+        min-height: 52px;
+        padding: 0.75rem 0.95rem;
+        gap: 0.75rem;
+      }
+
+      .scale-option label {
+        font-size: 1rem;
+      }
+
+      .actions {
+        padding: 1rem 1.1rem;
+      }
+    }
+
+    @media (pointer: coarse) {
+      .option-item {
+        min-height: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar-wrap" aria-label="Survey progress">
+    <div class="progress-inner">
+      <span class="progress-label" id="progress-text">0 of 12 answered</span>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badges">
+        <span class="badge">100% Anonymous</span>
+        <span class="badge">No login needed</span>
+        <span class="badge warm">~2 minutes</span>
+      </div>
+      <h1>Artists &amp; AI: What actually helps?</h1>
+      <p>I am building a small suite of studio and practice apps for artists, and I would love your honest take on where smart tech belongs (and where it does not).</p>
+      <div class="intro-note">
+        <p>As both an artist and a tech hobbyist, I am more comfortable with tech than a lot of people. At this time, I do not think AI should replace artists, though I do think it might have useful applications to enhance our work.</p>
+        <p>I respect all viewpoints on this and genuinely want to hear your honest opinion. No email or account is collected, and you can skip any question except the first one.</p>
+      </div>
+    </header>
+
+    <form id="survey-form" method="POST" novalidate aria-labelledby="survey-heading">
+      <h2 id="survey-heading" class="visually-hidden">Survey questions</h2>
+
+      <!-- Spam honeypot hidden from assistive tech -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="website-hp">Leave this blank</label>
+        <input type="text" id="website-hp" name="_honey" tabindex="-1" autocomplete="off">
+      </div>
+
+      <!-- SECTION A -->
+      <span class="section-tag">Part 1: Site utility (non-generative)</span>
+
+      <!-- Q1 -->
+      <fieldset class="question-card" data-question="q1">
+        <legend class="q-title">
+          <span class="q-num">1</span>
+          If an artist app uses AI purely behind the scenes to improve the site experience (like smarter search, organizing your references, or summarizing your own notes) and never generates artwork, how comfortable are you using it?
+          <span class="req-mark" aria-hidden="true">*</span>
+        </legend>
+        <p class="q-hint">Required. Pick one option.</p>
+        <div class="scale-grid">
+          <div class="scale-option">
+            <input type="radio" id="q1-1" name="Q1_Behind_the_scenes_AI_comfort" value="Very comfortable" required data-error="q1-error">
+            <label for="q1-1">Very comfortable</label>
+          </div>
+          <div class="scale-option">
+            <input type="radio" id="q1-2" name="Q1_Behind_the_scenes_AI_comfort" value="Somewhat comfortable">
+            <label for="q1-2">Somewhat comfortable</label>
+          </div>
+          <div class="scale-option">
+            <input type="radio" id="q1-3" name="Q1_Behind_the_scenes_AI_comfort" value="Neutral / unsure">
+            <label for="q1-3">Neutral / unsure</label>
+          </div>
+          <div class="scale-option">
+            <input type="radio" id="q1-4" name="Q1_Behind_the_scenes_AI_comfort" value="Somewhat uncomfortable">
+            <label for="q1-4">Somewhat uncomfortable</label>
+          </div>
+          <div class="scale-option">
+            <input type="radio" id="q1-5" name="Q1_Behind_the_scenes_AI_comfort" value="Completely opposed">
+            <label for="q1-5">Completely opposed</label>
+          </div>
+        </div>
+        <div id="q1-error" class="error-msg">
+          <span role="img" aria-label="Error">!</span> Please choose one option for Question 1.
+        </div>
+      </fieldset>
+
+      <!-- Q2 -->
+      <fieldset class="question-card" data-question="q2">
+        <legend class="q-title">
+          <span class="q-num">2</span>
+          Which of these AI uses in an artist app feel acceptable to you?
+        </legend>
+        <p class="q-hint">Select all that apply.</p>
+        <div class="options-list">
+          <div class="option-item">
+            <input type="checkbox" id="q2-1" name="Q2_Acceptable_AI_uses" value="Site utility (search, auto-tagging, organizing my own files)">
+            <label for="q2-1">Site utility (search, auto-tagging, organizing my own files)</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q2-2" name="Q2_Acceptable_AI_uses" value="Analyzing reference photos (value maps, color palettes, composition guides)">
+            <label for="q2-2">Analyzing reference photos (value maps, color palettes, composition guides)</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q2-3" name="Q2_Acceptable_AI_uses" value="Written critique or study tips on my work-in-progress">
+            <label for="q2-3">Written critique or study tips on my work-in-progress</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q2-4" name="Q2_Acceptable_AI_uses" value="Text-only idea/prompt brainstorming (no image generation)">
+            <label for="q2-4">Text-only idea or prompt brainstorming (no image generation)</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q2-5" name="Q2_Acceptable_AI_uses" value="None - I prefer zero AI anywhere in my art tools">
+            <label for="q2-5">None. I prefer zero AI anywhere in my art tools</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Q3 -->
+      <fieldset class="question-card" data-question="q3">
+        <legend class="q-title">
+          <span class="q-num">3</span>
+          If an app includes non-generative AI helpers, how would you want them presented?
+        </legend>
+        <p class="q-hint">Pick one option.</p>
+        <div class="options-list">
+          <div class="option-item">
+            <input type="radio" id="q3-1" name="Q3_Opt_in_preference" value="On by default if they are genuinely helpful">
+            <label for="q3-1">On by default if they are genuinely helpful</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q3-2" name="Q3_Opt_in_preference" value="Off by default, with a clear toggle to opt in">
+            <label for="q3-2">Off by default, with a clear toggle to opt in</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q3-3" name="Q3_Opt_in_preference" value="Hidden in settings unless I go looking for them">
+            <label for="q3-3">Hidden in settings unless I go looking for them</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q3-4" name="Q3_Opt_in_preference" value="I would not use an app that includes AI features at all">
+            <label for="q3-4">I would not use an app that includes AI features at all</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- SECTION B -->
+      <span class="section-tag">Part 2: Art study &amp; practice tools</span>
+
+      <!-- Q4 -->
+      <fieldset class="question-card" data-question="q4">
+        <legend class="q-title">
+          <span class="q-num">4</span>
+          How do you feel about AI powering analytical tools on your own reference photos, such as isolating value shapes (notans), finding focal points, or extracting color harmonies?
+        </legend>
+        <p class="q-hint">Pick one option.</p>
+        <div class="scale-grid">
+          <div class="scale-option">
+            <input type="radio" id="q4-1" name="Q4_Analytical_study_tools" value="Love it">
+            <label for="q4-1">Love it</label>
+          </div>
+          <div class="scale-option">
+            <input type="radio" id="q4-2" name="Q4_Analytical_study_tools" value="Sounds useful">
+            <label for="q4-2">Sounds useful</label>
+          </div>
+          <div class="scale-option">
+            <input type="radio" id="q4-3" name="Q4_Analytical_study_tools" value="Neutral / unsure">
+            <label for="q4-3">Neutral / unsure</label>
+          </div>
+          <div class="scale-option">
+            <input type="radio" id="q4-4" name="Q4_Analytical_study_tools" value="Rather avoid it">
+            <label for="q4-4">Rather avoid it</label>
+          </div>
+          <div class="scale-option">
+            <input type="radio" id="q4-5" name="Q4_Analytical_study_tools" value="Hard no">
+            <label for="q4-5">Hard no</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Q5 -->
+      <fieldset class="question-card" data-question="q5">
+        <legend class="q-title">
+          <span class="q-num">5</span>
+          For a tool that helps you see values, proportions, or color relationships in a reference, does it matter whether it uses traditional math/filters vs. an AI model?
+        </legend>
+        <p class="q-hint">Pick one option.</p>
+        <div class="options-list">
+          <div class="option-item">
+            <input type="radio" id="q5-1" name="Q5_AI_vs_traditional_algorithms" value="Yes - I strongly prefer non-AI algorithms even if less accurate">
+            <label for="q5-1">Yes, I strongly prefer non-AI algorithms even if they are less accurate</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q5-2" name="Q5_AI_vs_traditional_algorithms" value="Somewhat - I prefer non-AI unless AI makes the tool noticeably better">
+            <label for="q5-2">Somewhat, I prefer non-AI unless AI makes the tool noticeably better</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q5-3" name="Q5_AI_vs_traditional_algorithms" value="No - as long as it is not generating art, I just care that it works well">
+            <label for="q5-3">No, as long as it is not generating art, I just care that it works well</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q5-4" name="Q5_AI_vs_traditional_algorithms" value="Depends on how my uploaded images are handled">
+            <label for="q5-4">Depends on how my uploaded images are handled</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Q6 -->
+      <fieldset class="question-card" data-question="q6" data-max-select="3">
+        <legend class="q-title">
+          <span class="q-num">6</span>
+          Which non-generative smart tools would actually save you time or help you improve?
+        </legend>
+        <p class="q-hint">Pick up to 3 options.</p>
+        <div class="options-list">
+          <div class="option-item">
+            <input type="checkbox" id="q6-1" name="Q6_Most_helpful_features" value="Value / lighting breakdown of reference photos">
+            <label for="q6-1">Value and lighting breakdown of reference photos</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q6-2" name="Q6_Most_helpful_features" value="Color-mixing or palette suggestions">
+            <label for="q6-2">Color-mixing or palette suggestions</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q6-3" name="Q6_Most_helpful_features" value="Auto-organizing & searching my reference library / sketchbook photos">
+            <label for="q6-3">Auto-organizing and searching my reference library or sketchbook photos</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q6-4" name="Q6_Most_helpful_features" value="Personalized practice exercises or study plans">
+            <label for="q6-4">Personalized practice exercises or study plans</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q6-5" name="Q6_Most_helpful_features" value="Optional, private critique on composition or values">
+            <label for="q6-5">Optional, private critique on composition or values</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q6-6" name="Q6_Most_helpful_features" value="None of these interest me">
+            <label for="q6-6">None of these interest me</label>
+          </div>
+        </div>
+        <span class="limit-note" id="q6-limit-note" aria-live="polite">0 of 3 selected</span>
+      </fieldset>
+
+      <!-- Q7 -->
+      <fieldset class="question-card" data-question="q7">
+        <legend class="q-title">
+          <span class="q-num">7</span>
+          Would you ever use an optional, private AI tool to spot technical issues in your work-in-progress (like flat values, tangents, or proportions)?
+        </legend>
+        <p class="q-hint">Pick one option.</p>
+        <div class="options-list">
+          <div class="option-item">
+            <input type="radio" id="q7-1" name="Q7_Private_WIP_feedback" value="Yes, I would like a low-pressure second pair of eyes">
+            <label for="q7-1">Yes, I would like a low-pressure second pair of eyes</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q7-2" name="Q7_Private_WIP_feedback" value="Maybe, only if it is strictly private and never used for training">
+            <label for="q7-2">Maybe, only if it is strictly private and never used for training</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q7-3" name="Q7_Private_WIP_feedback" value="Probably not - I only want feedback from humans">
+            <label for="q7-3">Probably not. I only want feedback from humans</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q7-4" name="Q7_Private_WIP_feedback" value="Definitely not">
+            <label for="q7-4">Definitely not</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- SECTION C -->
+      <span class="section-tag">Part 3: Trust, privacy &amp; branding</span>
+
+      <!-- Q8 -->
+      <fieldset class="question-card" data-question="q8">
+        <legend class="q-title">
+          <span class="q-num">8</span>
+          What would make you feel safe using an artist app that includes AI utilities?
+        </legend>
+        <p class="q-hint">Select all that apply.</p>
+        <div class="options-list">
+          <div class="option-item">
+            <input type="checkbox" id="q8-1" name="Q8_What_builds_trust" value="A clear guarantee my artwork & uploads are never used to train AI">
+            <label for="q8-1">A clear guarantee my artwork and uploads are never used to train AI</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q8-2" name="Q8_What_builds_trust" value="Local/on-device or ephemeral processing (nothing stored)">
+            <label for="q8-2">Local/on-device or ephemeral processing (nothing stored)</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q8-3" name="Q8_What_builds_trust" value="Clear labeling showing which features use AI and which do not">
+            <label for="q8-3">Clear labeling showing which features use AI and which do not</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q8-4" name="Q8_What_builds_trust" value="Zero generative image features anywhere in the app">
+            <label for="q8-4">Zero generative image features anywhere in the app</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q8-5" name="Q8_What_builds_trust" value="Knowing the app was built by a fellow artist">
+            <label for="q8-5">Knowing the app was built by a fellow artist</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Q9 -->
+      <fieldset class="question-card" data-question="q9">
+        <legend class="q-title">
+          <span class="q-num">9</span>
+          Which of these would make you immediately skip an artist app?
+        </legend>
+        <p class="q-hint">Select all that apply.</p>
+        <div class="options-list">
+          <div class="option-item">
+            <input type="checkbox" id="q9-1" name="Q9_Dealbreakers" value="Any AI image generation built into the app">
+            <label for="q9-1">Any AI image generation built into the app</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q9-2" name="Q9_Dealbreakers" value="AI features enabled without my permission">
+            <label for="q9-2">AI features enabled without my permission</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q9-3" name="Q9_Dealbreakers" value="Unclear privacy policy around uploaded art">
+            <label for="q9-3">Unclear privacy policy around uploaded art</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q9-4" name="Q9_Dealbreakers" value="Heavy AI-powered marketing/branding">
+            <label for="q9-4">Heavy "AI-powered" marketing or branding</label>
+          </div>
+          <div class="option-item">
+            <input type="checkbox" id="q9-5" name="Q9_Dealbreakers" value="Any AI integration at all, regardless of purpose">
+            <label for="q9-5">Any AI integration at all, regardless of purpose</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Q10 -->
+      <fieldset class="question-card" data-question="q10">
+        <legend class="q-title">
+          <span class="q-num">10</span>
+          When you see "AI-powered" on a helpful utility feature (like reference search or value analysis), how does it affect your willingness to try the app?
+        </legend>
+        <p class="q-hint">Pick one option.</p>
+        <div class="options-list">
+          <div class="option-item">
+            <input type="radio" id="q10-1" name="Q10_Reaction_to_AI_label" value="Makes me more interested">
+            <label for="q10-1">Makes me more interested</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q10-2" name="Q10_Reaction_to_AI_label" value="Neutral - depends on what it actually does">
+            <label for="q10-2">Neutral, depends on what it actually does</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q10-3" name="Q10_Reaction_to_AI_label" value="Makes me cautious until I verify it is not generating art">
+            <label for="q10-3">Makes me cautious until I verify it is not generating art</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q10-4" name="Q10_Reaction_to_AI_label" value="Makes me immediately close the tab">
+            <label for="q10-4">Makes me immediately close the tab</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- SECTION D -->
+      <span class="section-tag">Part 4: About your art &amp; final thoughts</span>
+
+      <!-- Q11 -->
+      <fieldset class="question-card" data-question="q11">
+        <legend class="q-title">
+          <span class="q-num">11</span>
+          What best describes your primary art practice?
+        </legend>
+        <p class="q-hint">Pick one option.</p>
+        <div class="options-list">
+          <div class="option-item">
+            <input type="radio" id="q11-1" name="Q11_Primary_art_practice" value="Traditional (paint, pencil, ink, pastel, etc.)">
+            <label for="q11-1">Traditional (paint, pencil, ink, pastel, etc.)</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q11-2" name="Q11_Primary_art_practice" value="Digital illustration / painting">
+            <label for="q11-2">Digital illustration or painting</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q11-3" name="Q11_Primary_art_practice" value="Mixed media / sketching">
+            <label for="q11-3">Mixed media or sketching</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q11-4" name="Q11_Primary_art_practice" value="Photography / collage / other">
+            <label for="q11-4">Photography, collage, or other</label>
+          </div>
+          <div class="option-item">
+            <input type="radio" id="q11-5" name="Q11_Primary_art_practice" value="Hobbyist / currently learning">
+            <label for="q11-5">Hobbyist or currently learning</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Q12 -->
+      <fieldset class="question-card" data-question="q12">
+        <legend class="q-title">
+          <span class="q-num">12</span>
+          In a sentence or two: what is your biggest "yes please" or "hard no" when it comes to AI or smart tech in artist tools?
+        </legend>
+        <p class="q-hint" id="q12-hint">Optional. Up to 1,000 characters.</p>
+        <div class="text-field">
+          <label for="q12-text" class="visually-hidden">Your thoughts on AI or smart tech in artist tools</label>
+          <textarea id="q12-text" name="Q12_Open_ended_thoughts" maxlength="1000" aria-describedby="q12-hint" placeholder="Share anything on your mind..."></textarea>
+          <span class="char-count" id="q12-count" aria-live="polite">0 / 1,000</span>
+        </div>
+      </fieldset>
+
+      <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="reset" class="btn btn-secondary">Clear</button>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Submit</button>
+      </div>
+    </form>
+
+    <section id="thank-you" class="thank-you" tabindex="-1" aria-live="polite">
+      <div class="thank-you-icon" aria-hidden="true">&#10003;</div>
+      <h2>Response received!</h2>
+      <div class="quote">Thank you for filling out my survey so I can make apps artists love! -Heather</div>
+      <p>Your answers were sent anonymously. You can safely close this tab now.</p>
+    </section>
+
+    <footer>
+      No accounts, no cookies, no tracking. Built by Heather for artist friends.
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      // FormSubmit endpoint (swap with your FormSubmit random hash after 1-click activation if desired)
+      const TARGET = atob('aGVhdGhlcmdyYXkxNTNAZ21haWwuY29t');
+      const ENDPOINT = `https://formsubmit.co/ajax/${TARGET}`;
+
+      const form = document.getElementById('survey-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const statusBox = document.getElementById('form-status');
+      const thankYou = document.getElementById('thank-you');
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+      const progressFill = document.getElementById('progress-fill');
+      const q1Card = document.querySelector('[data-question="q1"]');
+      const q1Error = document.getElementById('q1-error');
+      const q1Radios = Array.from(document.querySelectorAll('input[name="Q1_Behind_the_scenes_AI_comfort"]'));
+      const q6Card = document.querySelector('[data-question="q6"]');
+      const q6Checks = Array.from(q6Card.querySelectorAll('input[type="checkbox"]'));
+      const q6LimitNote = document.getElementById('q6-limit-note');
+      const q12Text = document.getElementById('q12-text');
+      const q12Count = document.getElementById('q12-count');
+
+      // Polite live announcer for validation feedback (modern-web-guidance pattern)
+      const announcer = document.createElement('div');
+      announcer.setAttribute('aria-live', 'polite');
+      announcer.classList.add('visually-hidden');
+      document.body.append(announcer);
+
+      // Start every input at aria-invalid="false" so browsers do not report empty required fields on load
+      form.querySelectorAll('input, textarea').forEach((el) => {
+        el.setAttribute('aria-invalid', 'false');
+      });
+
+      const linkError = (el, shown) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+
+      const setQ1Error = (show) => {
+        q1Card.classList.toggle('has-error', show);
+        q1Error.classList.toggle('visible', show);
+        q1Radios.forEach((r) => {
+          r.setAttribute('aria-invalid', show ? 'true' : 'false');
+          linkError(r, show);
+        });
+      };
+
+      // Make whole option card clickable without breaking native label/input behavior
+      form.querySelectorAll('.option-item, .scale-option').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.tagName === 'INPUT' || e.target.tagName === 'LABEL') return;
+          const input = card.querySelector('input');
+          if (input) input.click();
+        });
+      });
+
+      // Enforce "pick up to 3" on Q6
+      const updateQ6Limit = (changedBox) => {
+        const checked = q6Checks.filter((c) => c.checked);
+        if (checked.length > 3 && changedBox) {
+          changedBox.checked = false;
+          announcer.textContent = 'You can select up to 3 options for Question 6.';
+        }
+        const finalCount = q6Checks.filter((c) => c.checked).length;
+        q6LimitNote.textContent = `${finalCount} of 3 selected`;
+        q6LimitNote.classList.toggle('at-limit', finalCount === 3);
+      };
+
+      q6Checks.forEach((box) => {
+        box.addEventListener('change', () => updateQ6Limit(box));
+      });
+
+      // Character count for Q12
+      q12Text.addEventListener('input', () => {
+        q12Count.textContent = `${q12Text.value.length} / 1,000`;
+        updateProgress();
+      });
+
+      // Progress tracker across all 12 questions
+      const questionCards = Array.from(form.querySelectorAll('fieldset[data-question]'));
+      const updateProgress = () => {
+        let answered = 0;
+        for (const card of questionCards) {
+          const radiosOrChecks = card.querySelectorAll('input[type="radio"], input[type="checkbox"]');
+          if (radiosOrChecks.length > 0) {
+            if (Array.from(radiosOrChecks).some((i) => i.checked)) answered++;
+          } else {
+            const ta = card.querySelector('textarea');
+            if (ta && ta.value.trim().length > 0) answered++;
+          }
+        }
+        const pct = Math.round((answered / 12) * 100);
+        progressText.textContent = `${answered} of 12 answered`;
+        progressBar.setAttribute('aria-valuenow', String(answered));
+        progressFill.style.width = `${pct}%`;
+      };
+
+      form.addEventListener('change', (e) => {
+        if (e.target.name === 'Q1_Behind_the_scenes_AI_comfort') {
+          setQ1Error(false);
+        }
+        updateProgress();
+      });
+
+      form.addEventListener('reset', () => {
+        setTimeout(() => {
+          setQ1Error(false);
+          updateQ6Limit(null);
+          q12Count.textContent = '0 / 1,000';
+          statusBox.className = 'form-status';
+          statusBox.textContent = '';
+          updateProgress();
+        }, 0);
+      });
+
+      // Gather clean payload combining multi-select checkboxes cleanly
+      const buildPayload = () => {
+        const payload = {
+          _subject: 'New Artist & AI Survey Response',
+          _template: 'table',
+          _captcha: 'false',
+          _honey: document.getElementById('website-hp').value
+        };
+
+        const radioNames = [
+          'Q1_Behind_the_scenes_AI_comfort',
+          'Q3_Opt_in_preference',
+          'Q4_Analytical_study_tools',
+          'Q5_AI_vs_traditional_algorithms',
+          'Q7_Private_WIP_feedback',
+          'Q10_Reaction_to_AI_label',
+          'Q11_Primary_art_practice'
+        ];
+
+        for (const name of radioNames) {
+          const picked = form.querySelector(`input[name="${name}"]:checked`);
+          payload[name] = picked ? picked.value : '(skipped)';
+        }
+
+        const checkboxNames = [
+          'Q2_Acceptable_AI_uses',
+          'Q6_Most_helpful_features',
+          'Q8_What_builds_trust',
+          'Q9_Dealbreakers'
+        ];
+
+        for (const name of checkboxNames) {
+          const picked = Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
+          payload[name] = picked.length ? picked.join(' | ') : '(skipped)';
+        }
+
+        const openText = q12Text.value.trim();
+        payload.Q12_Open_ended_thoughts = openText || '(skipped)';
+        return payload;
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
+
+        // Validate required Q1
+        const q1Checked = q1Radios.some((r) => r.checked);
+        if (!q1Checked) {
+          setQ1Error(true);
+          q1Radios[0].focus();
+          q1Card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          announcer.textContent = 'Please choose one option for Question 1 before submitting.';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        try {
+          const res = await fetch(ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(buildPayload())
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.success === 'false' || data.success === false) {
+            throw new Error(data.message || 'Submission failed');
+          }
+
+          form.hidden = true;
+          document.querySelector('.progress-bar-wrap').hidden = true;
+          thankYou.classList.add('visible');
+          thankYou.focus();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          statusBox.className = 'form-status visible error';
+          statusBox.textContent = 'Could not send right now. Please try again in a moment.';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit';
+        }
+      });
+
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
